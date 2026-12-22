@@ -20,12 +20,12 @@ API = "http://supervisor/core/api"
 UA = "HomeAssistant-NordiskKarnkraft-addon/0.1 (hobbyprojekt, hämtar sällan)"
 
 NAMES = ["Oskarshamn 3", "Ringhals 3", "Ringhals 4", "Forsmark 1", "Forsmark 2", "Forsmark 3"]
-# Namn, ort ("... län"), valfritt statusord, procent, "Nuvarande effekt", effekt / maxeffekt MW.
+# Namn, ort ("... län"), statusord, procent, (valfritt "Nuvarande effekt"), effekt / maxeffekt MW.
 # Statusordet matchas fritt så att nya ord som "Startar upp" också fungerar.
 REACTOR_RE = re.compile(
     r"(?P<name>" + "|".join(NAMES) + r") .{0,60}? län "
     r"(?P<status>[^\d%]{2,40}?) (?P<pct>\d+) ?% "
-    r"Nuvarande effekt (?P<power>[\d ]+?) / (?P<max>[\d ]+?) MW"
+    r"(?:Nuvarande effekt )?(?P<power>[\d ]+?) / (?P<max>[\d ]+?) MW"
 )
 
 

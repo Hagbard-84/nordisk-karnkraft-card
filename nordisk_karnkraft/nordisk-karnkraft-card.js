@@ -9,9 +9,9 @@
 
 const KNOWN_MAX = {
   "oskarshamn 3": 1450,
-  "ringhals 3": 1074,
+  "ringhals 3": 1081,
   "ringhals 4": 1134,
-  "forsmark 1": 1103,
+  "forsmark 1": 1098,
   "forsmark 2": 1121,
   "forsmark 3": 1172,
 };
@@ -83,7 +83,7 @@ class NordiskKarnkraftCard extends HTMLElement {
   _read(r) {
     const st = this._hass.states[r.entity];
     const name = r.name || st?.attributes?.friendly_name || r.entity;
-    const max = Number(r.max ?? KNOWN_MAX[String(name).toLowerCase()] ?? st?.attributes?.max) || 0;
+    const max = Number(r.max ?? st?.attributes?.max ?? KNOWN_MAX[String(name).toLowerCase()]) || 0;
 
     let power = NaN;
     if (st && st.state !== "unavailable" && st.state !== "unknown") {
