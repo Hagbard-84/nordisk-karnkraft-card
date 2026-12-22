@@ -78,6 +78,8 @@ Vill du ha ett annat utseende, se avsnittet Utseenden längre ner.
 
 ## Utseenden
 
+![screenshot](https://github.com/Hagbard-84/nordisk-karnkraft-card/blob/main/assets/nordisk_karnkraft_card.png?raw=true)
+
 Kortet har fyra utseenden. Välj med `variant:` i kortets YAML. Utan val används `bars`.
 
 | `variant` | Utseende |
