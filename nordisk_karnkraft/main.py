@@ -4,29 +4,32 @@
 Copyright (c) 2026 Hagbard. MIT-licens (se LICENSE).
 Fristående och inofficiellt: ingen koppling eller samarbete med nordiskkarnkraft.se.
 """
-import html
 import json
 import os
-import re
 import shutil
 import time
 import urllib.request
 
 OPTIONS = json.load(open("/data/options.json"))
-URL = OPTIONS.get("url", "https://www.nordiskkarnkraft.se/sv/se")
-INTERVAL = max(3, int(OPTIONS.get("interval_minutes", 5))) * 60
+URL = "https://www.nordiskkarnkraft.se/api/v1/reactors"
+# Datan uppdateras var 5:e minut, så tätare hämtningar ger inget nytt.
+INTERVAL = max(5, int(OPTIONS.get("interval_minutes", 5))) * 60
 TOKEN = os.environ.get("SUPERVISOR_TOKEN", "")
 API = "http://supervisor/core/api"
-UA = "HomeAssistant-NordiskKarnkraft-addon/0.1 (hobbyprojekt, hämtar sällan)"
+UA = "HomeAssistant-NordiskKarnkraft-addon/0.2 (hobbyprojekt, hämtar sällan)"
+ATTRIBUTION = "Data: Nordisk kärnkraft, https://www.nordiskkarnkraft.se (CC BY 4.0)"
 
 NAMES = ["Oskarshamn 3", "Ringhals 3", "Ringhals 4", "Forsmark 1", "Forsmark 2", "Forsmark 3"]
-# Namn, ort ("... län"), statusord, procent, (valfritt "Nuvarande effekt"), effekt / maxeffekt MW.
-# Statusordet matchas fritt så att nya ord som "Startar upp" också fungerar.
-REACTOR_RE = re.compile(
-    r"(?P<name>" + "|".join(NAMES) + r") .{0,60}? län "
-    r"(?P<status>[^\d%]{2,40}?) (?P<pct>\d+) ?% "
-    r"(?:Nuvarande effekt )?(?P<power>[\d ]+?) / (?P<max>[\d ]+?) MW"
-)
+# Samma ord som sidan visar för varje statuskod i API:et.
+STATUSES = {
+    "operational": "I drift",
+    "reduced": "Reducerad effekt",
+    "rampingUp": "Startar upp",
+    "rampingDown": "Sänker effekt",
+    "maintenance": "Underhåll",
+    "failure": "Fel",
+    "unknown": "Orsak okänd",
+}
 
 
 def log(msg):
@@ -34,29 +37,22 @@ def log(msg):
 
 
 def fetch():
-    req = urllib.request.Request(URL, headers={"User-Agent": UA, "Accept-Language": "sv"})
+    req = urllib.request.Request(URL, headers={"User-Agent": UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", errors="replace")
+        return json.load(r)
 
 
-def to_text(raw):
-    raw = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S | re.I)
-    raw = re.sub(r"<[^>]+>", " ", raw)
-    return re.sub(r"\s+", " ", html.unescape(raw))
-
-
-def number(s):
-    return int(re.sub(r"\D", "", s))
-
-
-def parse(raw):
-    text = to_text(raw)
-    found = {}
-    for m in REACTOR_RE.finditer(text):
-        found.setdefault(
-            m["name"],
-            {"name": m["name"], "status": m["status"].strip(), "power": number(m["power"]), "max": number(m["max"])},
-        )
+def parse(data):
+    found = {
+        r["name"]: {
+            "name": r["name"],
+            "status": STATUSES.get(r["status"], r["status"]),
+            "power": r["power"],
+            "max": r["maxPower"],
+        }
+        for r in data["reactors"].values()
+        if r["country"] == "se"
+    }
     return [found[n] for n in NAMES if n in found]
 
 
@@ -91,7 +87,7 @@ def publish(reactors):
                 "max": r["max"],
                 "utilization": pct,
                 "status": r["status"],
-                "attribution": "Data via nordiskkarnkraft.se",
+                "attribution": ATTRIBUTION,
             },
         )
         post_state(
@@ -144,7 +140,7 @@ def main():
         try:
             reactors = parse(fetch())
             if not reactors:
-                raise RuntimeError("Hittade inga reaktorer på sidan. Har layouten ändrats?")
+                raise RuntimeError("Hittade inga svenska reaktorer i svaret.")
             if len(reactors) < len(NAMES):
                 log(f"Varning: hittade bara {len(reactors)} av {len(NAMES)} reaktorer.")
             publish(reactors)

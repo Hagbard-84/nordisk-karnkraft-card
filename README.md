@@ -7,7 +7,7 @@ Paketet innehåller:
 - ett **add-on** som hämtar effekt och status för Oskarshamn 3, Ringhals 3 och 4 samt Forsmark 1, 2 och 3 och skapar sensorer i Home Assistant
 - ett **dashboardkort** som visar total effekt, en stapel per reaktor och status (I drift, Reducerad effekt, Underhåll och så vidare)
 
-> **Inofficiellt.** Det här projektet har ingen koppling eller något samarbete med [nordiskkarnkraft.se](https://www.nordiskkarnkraft.se) eller dess skapare, och är inte godkänt av dem. Datan hämtas från den publika sidan, och namnet används bara för att visa varifrån den kommer.
+> **Inofficiellt.** Det här projektet har ingen koppling eller något samarbete med [nordiskkarnkraft.se](https://www.nordiskkarnkraft.se) eller dess skapare, och är inte godkänt av dem. Datan hämtas från sidans öppna API, och namnet används bara för att visa varifrån den kommer.
 
 ## Krav
 
@@ -104,8 +104,7 @@ I `bars` och `ring` är segmenten lika stora som standard. Lägg till `equal_wid
 
 | Inställning | Standard | Beskrivning |
 |---|---|---|
-| `url` | `https://www.nordiskkarnkraft.se/sv/se` | Sidan datan hämtas från. Behåll `/sv/`, eftersom tolkningen letar efter svenska statusord. |
-| `interval_minutes` | `5` | Hur ofta sidan hämtas (3–60 minuter). Sidan uppdateras själv var 3:e minut. |
+| `interval_minutes` | `5` | Hur ofta datan hämtas, i minuter. Den uppdateras var 5:e minut, så kortare intervall än så används inte. |
 | `install_card` | `true` | Kopierar kortfilen till `/config/www/` när add-onet startar. |
 
 ## Felsökning
@@ -113,7 +112,7 @@ I `bars` och `ring` är segmenten lika stora som standard. Lägg till `equal_wid
 - **Add-onet syns inte i butiken.** Kontrollera att adressen i Databaser är rätt, välj Sök efter uppdateringar i menyn med de tre prickarna och ladda om sidan med Ctrl+Shift+R.
 - **Kortet visar "Custom element doesn't exist".** Resursen är inte tillagd eller webbläsaren har gammal cache. Gör steg 3 igen.
 - **Kortet visar "Saknar data".** Sensorerna finns inte. Titta i add-onets logg.
-- **Loggen säger "Hittade inga reaktorer".** Datan hämtas ur sidans text, så om sidan ändrar utseende eller ordval kan tolkningen sluta fungera. Öppna gärna ett ärende här med vad loggen visar.
+- **Loggen säger "Hittade inga svenska reaktorer".** Svaret från nordiskkarnkraft.se saknade dem, till exempel för att sidan inte kunde läsa sina källor. Add-onet försöker igen vid nästa hämtning. Öppna gärna ett ärende här om det inte går över.
 
 ## Att tänka på
 
