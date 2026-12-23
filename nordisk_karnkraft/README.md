@@ -13,4 +13,4 @@ Add-onet hämtar effekt och status för Sveriges sex reaktorer från nordiskkarn
 
 Kortfilen läggs i `/config/www/`. Lägg till `/local/nordisk-karnkraft-card.js` som JavaScript-modul under Resurser.
 
-Sidan är ett hobbyprojekt som någon annan driver och betalar för. Behåll intervallet på 5 minuter eller mer, så att du inte belastar den i onödan. Behåll /sv/-adressen, eftersom tolkningen letar efter svenska statusord. Eftersom datan hämtas ur sidans text kan tolkningen sluta fungera om sidan ändras.
+Sidan är ett hobbyprojekt som någon annan driver och betalar för. Behåll intervallet på 5 minuter eller mer, så att du inte belastar den i onödan. Datan hämtas från sidans öppna API, så den påverkas inte när sidans utseende ändras.

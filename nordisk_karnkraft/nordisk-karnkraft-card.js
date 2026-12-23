@@ -97,8 +97,8 @@ class NordiskKarnkraftCard extends HTMLElement {
     let key;
     if (statusText && !["unavailable", "unknown"].includes(statusText)) {
       const t = statusText.toLowerCase();
-      if (/reduc|nedreg|startar|uppstart|ramp/.test(t)) key = "reduced";
-      else if (/underh|maint|avbrott|outage|stopp|off|ur drift/.test(t)) key = "off";
+      if (/reduc|nedreg|startar|uppstart|ramp|sänk/.test(t)) key = "reduced";
+      else if (/underh|maint|avbrott|outage|stopp|off|ur drift|^fel$/.test(t)) key = "off";
       else if (/drift|operat|online|^on$/.test(t)) key = "on";
     }
     if (!key) {
