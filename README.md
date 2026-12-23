@@ -19,7 +19,8 @@ Du behöver **Home Assistant OS** eller **Supervised**, eftersom add-ons inte fi
 
 Klicka på knappen, eller gör det manuellt:
 
-[![Öppna i HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Hagbard-84&repository=nordisk-karnkraft-card&category=integration)
+[![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Hagbard-84&repository=nordisk-karnkraft-card&category=integration)
+
 Manuellt: gå till **Inställningar → Add-ons → Add-on-butik**, klicka på de tre prickarna uppe till höger, välj **Databaser** (Repositories) och klistra in:
 
 ```
