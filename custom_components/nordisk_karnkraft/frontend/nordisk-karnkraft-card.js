@@ -1,10 +1,10 @@
 /*
  * nordisk-karnkraft-card
  * Kort för Home Assistant som visar effekt och status för Sveriges sex kärnreaktorer.
- * Läser vanliga sensorer (MW), t.ex. de som add-onet Nordisk kärnkraft skapar.
+ * Läser vanliga sensorer (MW), t.ex. de som integrationen Nordisk kärnkraft skapar.
  *
  * Copyright (c) 2026 Hagbard. MIT-licens (se LICENSE).
- * Fristående och inofficiellt: ingen koppling eller samarbete med nordiskkarnkraft.se.
+ * Inte en officiell del av nordiskkarnkraft.se. Data: Nordisk kärnkraft, CC BY 4.0.
  */
 
 const KNOWN_MAX = {
@@ -97,8 +97,8 @@ class NordiskKarnkraftCard extends HTMLElement {
     let key;
     if (statusText && !["unavailable", "unknown"].includes(statusText)) {
       const t = statusText.toLowerCase();
-      if (/reduc|nedreg|startar|uppstart|ramp/.test(t)) key = "reduced";
-      else if (/underh|maint|avbrott|outage|stopp|off|ur drift/.test(t)) key = "off";
+      if (/reduc|nedreg|startar|uppstart|ramp|sänk/.test(t)) key = "reduced";
+      else if (/underh|maint|avbrott|outage|stopp|off|ur drift|^fel$/.test(t)) key = "off";
       else if (/drift|operat|online|^on$/.test(t)) key = "on";
     }
     if (!key) {
@@ -287,7 +287,9 @@ class NordiskKarnkraftCard extends HTMLElement {
   }
 }
 
-customElements.define("nordisk-karnkraft-card", NordiskKarnkraftCard);
+if (!customElements.get("nordisk-karnkraft-card")) {
+  customElements.define("nordisk-karnkraft-card", NordiskKarnkraftCard);
+}
 
 window.customCards = window.customCards || [];
 window.customCards.push({

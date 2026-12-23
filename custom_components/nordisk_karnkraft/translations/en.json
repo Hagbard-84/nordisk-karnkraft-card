@@ -1,0 +1,7 @@
+{
+  "config": {
+    "step": {"user": {"title": "Nordisk kärnkraft", "description": "Lägg till sensorer för Sveriges sex reaktorer."}},
+    "error": {"cannot_connect": "Kunde inte hämta data från nordiskkarnkraft.se."},
+    "abort": {"already_configured": "Redan tillagd.", "single_instance_allowed": "Redan tillagd."}
+  }
+}
