@@ -1,9 +1,9 @@
 from datetime import timedelta
 
 DOMAIN = "nordisk_karnkraft"
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 API_URL = "https://www.nordiskkarnkraft.se/api/v1/reactors"
-USER_AGENT = "HomeAssistant-NordiskKarnkraft/0.3.0"
+USER_AGENT = "HomeAssistant-NordiskKarnkraft/0.3.1"
 UPDATE_INTERVAL = timedelta(minutes=5)
 ATTRIBUTION = "Data: Nordisk kärnkraft, https://www.nordiskkarnkraft.se (CC BY 4.0)"
 CARD_URL = "/nordisk_karnkraft/nordisk-karnkraft-card.js"
