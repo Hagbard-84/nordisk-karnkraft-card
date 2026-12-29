@@ -70,12 +70,12 @@ class NordiskKarnkraftCard extends HTMLElement {
   static getStubConfig() {
     return {
       reactors: [
-        { entity: "sensor.oskarshamn_3_effekt", name: "Oskarshamn 3" },
-        { entity: "sensor.ringhals_3_effekt", name: "Ringhals 3" },
-        { entity: "sensor.ringhals_4_effekt", name: "Ringhals 4" },
-        { entity: "sensor.forsmark_1_effekt", name: "Forsmark 1" },
-        { entity: "sensor.forsmark_2_effekt", name: "Forsmark 2" },
-        { entity: "sensor.forsmark_3_effekt", name: "Forsmark 3" },
+        { entity: "sensor.oskarshamn_3_effekt", status_entity: "sensor.oskarshamn_3_status", name: "Oskarshamn 3" },
+        { entity: "sensor.ringhals_3_effekt", status_entity: "sensor.ringhals_3_status", name: "Ringhals 3" },
+        { entity: "sensor.ringhals_4_effekt", status_entity: "sensor.ringhals_4_status", name: "Ringhals 4" },
+        { entity: "sensor.forsmark_1_effekt", status_entity: "sensor.forsmark_1_status", name: "Forsmark 1" },
+        { entity: "sensor.forsmark_2_effekt", status_entity: "sensor.forsmark_2_status", name: "Forsmark 2" },
+        { entity: "sensor.forsmark_3_effekt", status_entity: "sensor.forsmark_3_status", name: "Forsmark 3" },
       ],
     };
   }
